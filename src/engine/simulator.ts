@@ -29,7 +29,7 @@ export function simulateGame(
   validateInput(holeCards, communityCards, numPlayers);
 
   // Complete the community cards to 5 (fill river if needed)
-  const completeCommunityCards = completeBoard(communityCards);
+  const completeCommunityCards = completeBoard(holeCards, communityCards);
 
   // Get remaining deck
   const usedCards = [...holeCards, ...completeCommunityCards];
@@ -154,16 +154,21 @@ function validateInput(
   }
 }
 
-function completeBoard(communityCards: Card[]): Card[] {
+function completeBoard(
+  holeCards: Card[],
+  communityCards: Card[]
+): Card[] {
   if (communityCards.length === 5) {
     return communityCards;
   }
 
   // For partial boards (flop/turn), fill with random cards
-  // This simulates the unknown community cards
   let deck = createDeck();
 
-  // Remove known cards
+  // Remove known cards (both hole and community)
+  for (const card of holeCards) {
+    deck = removeCards(deck, [card.id]);
+  }
   for (const card of communityCards) {
     deck = removeCards(deck, [card.id]);
   }
