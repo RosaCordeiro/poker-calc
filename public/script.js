@@ -25,8 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 async function calculatePreFlop() {
-  const card1 = document.getElementById('card1').value.toUpperCase();
-  const card2 = document.getElementById('card2').value.toUpperCase();
+  const card1 = document.getElementById('card1').value/*.toUpperCase()*/;
+  const card2 = document.getElementById('card2').value/*.toUpperCase()*/;
   const numPlayers = parseInt(document.getElementById('players').value);
   const numRounds = parseInt(document.getElementById('simulationRounds').value);
 

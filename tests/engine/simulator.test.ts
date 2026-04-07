@@ -61,9 +61,23 @@ describe('Simulator', () => {
       expect(() => simulateGame(badHoleCards, communityCards, 2)).toThrow();
     });
 
-    it('should require valid community cards', () => {
+    it('should allow pre-flop (no community cards)', () => {
       const holeCards = [createCard('As'), createCard('Kd')];
-      const badCommunityCards = [createCard('Qs'), createCard('Jh')]; // Only 2 cards
+      const communityCards: any[] = [];
+
+      expect(() => simulateGame(holeCards, communityCards, 2)).not.toThrow();
+    });
+
+    it('should require valid community cards count', () => {
+      const holeCards = [createCard('As'), createCard('Kd')];
+      const badCommunityCards = [
+        createCard('Qs'),
+        createCard('Jh'),
+        createCard('Tc'),
+        createCard('9s'),
+        createCard('8d'),
+        createCard('7d'), // 6 cards - too many
+      ];
 
       expect(() => simulateGame(holeCards, badCommunityCards, 2)).toThrow();
     });

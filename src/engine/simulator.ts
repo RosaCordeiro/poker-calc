@@ -136,8 +136,8 @@ function validateInput(
     throw new Error('Must provide exactly 2 hole cards');
   }
 
-  if (communityCards.length < 3 || communityCards.length > 5) {
-    throw new Error('Must provide 3-5 community cards');
+  if (communityCards.length < 0 || communityCards.length > 5) {
+    throw new Error('Must provide 0-5 community cards');
   }
 
   if (numPlayers < 2 || numPlayers > 10) {

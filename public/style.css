@@ -103,7 +103,7 @@ h1 {
   border-radius: 6px;
   font-size: 1.1em;
   font-weight: bold;
-  text-transform: uppercase;
+  /*text-transform: uppercase;*/
   width: 70px;
   text-align: center;
   transition: all 0.3s;

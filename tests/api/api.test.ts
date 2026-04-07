@@ -69,12 +69,26 @@ describe('Poker API', () => {
       expect(response.body).toHaveProperty('error');
     });
 
-    it('should return error for invalid community cards', async () => {
+    it('should handle pre-flop (no community cards)', async () => {
       const response = await request(app)
         .post('/api/calculate-probability')
         .send({
           holeCards: ['As', 'Kd'],
-          communityCards: ['Qs', 'Jh'], // Only 2 cards
+          communityCards: [],
+          numPlayers: 2,
+          numRounds: 100,
+        });
+
+      expect(response.status).toBe(200);
+      expect(response.body).toHaveProperty('probability');
+    });
+
+    it('should return error for too many community cards', async () => {
+      const response = await request(app)
+        .post('/api/calculate-probability')
+        .send({
+          holeCards: ['As', 'Kd'],
+          communityCards: ['Qs', 'Jh', 'Tc', '9s', '8d', '7d'], // 6 cards - too many
           numPlayers: 2,
           numRounds: 100,
         });
@@ -100,6 +114,18 @@ describe('Poker API', () => {
     });
 
     it('should handle different community card counts', async () => {
+      // Pre-flop (0 cards)
+      const response0 = await request(app)
+        .post('/api/calculate-probability')
+        .send({
+          holeCards: ['As', 'Kd'],
+          communityCards: [],
+          numPlayers: 2,
+          numRounds: 100,
+        });
+
+      expect(response0.status).toBe(200);
+
       const response3 = await request(app)
         .post('/api/calculate-probability')
         .send({
