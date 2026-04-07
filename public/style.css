@@ -219,6 +219,78 @@ h1 {
   color: #cc6600;
 }
 
+/* Card Board Display */
+.card-board {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-left-color: #17a2b8;
+}
+
+.card-board h2 {
+  color: #17a2b8;
+  margin-bottom: 20px;
+}
+
+.board-display {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 2px solid #17a2b8;
+}
+
+.board-row {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.board-row:last-child {
+  margin-bottom: 0;
+}
+
+.board-label {
+  font-weight: 700;
+  color: #17a2b8;
+  min-width: 150px;
+  font-size: 1.1em;
+}
+
+.board-cards {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1.2em;
+  min-width: 50px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  letter-spacing: 1px;
+}
+
+.card-badge.community {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.card-stage-label {
+  display: inline-block;
+  background: #ffc107;
+  color: #333;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   h1 {

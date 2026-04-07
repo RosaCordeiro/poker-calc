@@ -43,9 +43,9 @@ async function calculatePreFlop() {
 }
 
 async function calculateFlop() {
-  const flopCard1 = document.getElementById('flopCard1').value.toUpperCase();
-  const flopCard2 = document.getElementById('flopCard2').value.toUpperCase();
-  const flopCard3 = document.getElementById('flopCard3').value.toUpperCase();
+  const flopCard1 = document.getElementById('flopCard1').value/*.toUpperCase()*/;
+  const flopCard2 = document.getElementById('flopCard2').value/*.toUpperCase()*/;
+  const flopCard3 = document.getElementById('flopCard3').value/*.toUpperCase()*/;
   const numPlayers = parseInt(document.getElementById('players').value);
   const numRounds = parseInt(document.getElementById('simulationRounds').value);
 
@@ -59,7 +59,7 @@ async function calculateFlop() {
 }
 
 async function calculateTurn() {
-  const turnCard = document.getElementById('turnCard').value.toUpperCase();
+  const turnCard = document.getElementById('turnCard').value/*.toUpperCase()*/;
   const numPlayers = parseInt(document.getElementById('players').value);
   const numRounds = parseInt(document.getElementById('simulationRounds').value);
 
@@ -73,7 +73,7 @@ async function calculateTurn() {
 }
 
 async function calculateRiver() {
-  const riverCard = document.getElementById('riverCard').value.toUpperCase();
+  const riverCard = document.getElementById('riverCard').value/*.toUpperCase()*/;
   const numPlayers = parseInt(document.getElementById('players').value);
   const numRounds = parseInt(document.getElementById('simulationRounds').value);
 
@@ -166,10 +166,50 @@ function displayResults(result, stage) {
     resultsSection.style.display = 'block';
   }
 
+  // Display card board
+  displayCardBoard(stage);
+
   const resetSection = document.getElementById('resetSection');
   if (resetSection) {
     resetSection.style.display = 'block';
   }
+}
+
+function displayCardBoard(stage) {
+  const boardSection = document.getElementById('cardBoardSection');
+  const boardHoleCards = document.getElementById('boardHoleCards');
+  const boardCommunityCards = document.getElementById('boardCommunityCards');
+
+  if (!boardSection || !boardHoleCards || !boardCommunityCards) return;
+
+  // Display hole cards
+  boardHoleCards.innerHTML = currentHoleCards
+    .map((card) => `<div class="card-badge">${card}</div>`)
+    .join('');
+
+  // Display community cards with stage labels
+  let communityHtml = '';
+  const stages = ['Pre-Flop', 'Flop', 'Turn', 'River'];
+  
+  for (let i = 0; i < currentCommunityCards.length; i++) {
+    const card = currentCommunityCards[i];
+    let stageLabel = '';
+    
+    if (i === 0) stageLabel = '(Flop)';
+    else if (i === 1) stageLabel = '(Flop)';
+    else if (i === 2) stageLabel = '(Flop)';
+    else if (i === 3) stageLabel = '(Turn)';
+    else if (i === 4) stageLabel = '(River)';
+
+    communityHtml += `<div class="card-badge community">${card}<span class="card-stage-label">${stageLabel}</span></div>`;
+  }
+
+  if (communityHtml === '' && stage === 'Pre-Flop') {
+    communityHtml = '<div style="color: #999; font-style: italic;">No community cards yet (Pre-Flop)</div>';
+  }
+
+  boardCommunityCards.innerHTML = communityHtml || '-';
+  boardSection.style.display = 'block';
 }
 
 function showNextStreet(communityCardCount) {
@@ -211,12 +251,14 @@ function resetCalculator() {
   currentCommunityCards = [];
 
   const resultsSection = document.getElementById('resultsSection');
+  const boardSection = document.getElementById('cardBoardSection');
   const flopSection = document.getElementById('flopSection');
   const turnSection = document.getElementById('turnSection');
   const riverSection = document.getElementById('riverSection');
   const resetSection = document.getElementById('resetSection');
 
   if (resultsSection) resultsSection.style.display = 'none';
+  if (boardSection) boardSection.style.display = 'none';
   if (flopSection) flopSection.style.display = 'none';
   if (turnSection) turnSection.style.display = 'none';
   if (riverSection) riverSection.style.display = 'none';
