@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poker Probability Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>♠️ Poker Probability Calculator</h1>
+    <p class="subtitle">Texas Hold'em Win Probability Calculator</p>
+
+    <div class="calculator">
+      <!-- Initial Setup -->
+      <div class="section">
+        <h2>Game Setup</h2>
+        <div class="form-group">
+          <label for="players">Number of Players:</label>
+          <input type="number" id="players" min="2" max="10" value="6">
+        </div>
+        <div class="form-group">
+          <label for="simulationRounds">Simulation Rounds:</label>
+          <input type="number" id="simulationRounds" min="1000" max="100000" step="1000" value="10000">
+        </div>
+      </div>
+
+      <!-- Your Cards -->
+      <div class="section">
+        <h2>Your Hole Cards</h2>
+        <div class="card-input">
+          <input type="text" id="card1" placeholder="e.g., As" maxlength="2" class="card-input-field">
+          <input type="text" id="card2" placeholder="e.g., Kh" maxlength="2" class="card-input-field">
+        </div>
+        <button id="calculateBtn" class="btn btn-primary">Calculate Pre-Flop Probability</button>
+      </div>
+
+      <!-- Results -->
+      <div class="section results" id="resultsSection" style="display: none;">
+        <h2>Results</h2>
+        <div class="probability-display">
+          <div class="prob-item">
+            <span class="prob-label">Your Win %:</span>
+            <span class="prob-value" id="winProb">--%</span>
+          </div>
+          <div class="prob-item">
+            <span class="prob-label">Tie %:</span>
+            <span class="prob-value" id="tieProb">--%</span>
+          </div>
+          <div class="prob-item">
+            <span class="prob-label">Loss %:</span>
+            <span class="prob-value" id="lossProb">--%</span>
+          </div>
+        </div>
+        <p class="simulations-info">Simulations: <span id="simCount">0</span></p>
+      </div>
+
+      <!-- Flop -->
+      <div class="section street" id="flopSection" style="display: none;">
+        <h2>Flop (Community Cards)</h2>
+        <div class="card-input">
+          <input type="text" id="flopCard1" placeholder="e.g., 2d" maxlength="2" class="card-input-field">
+          <input type="text" id="flopCard2" placeholder="e.g., 3h" maxlength="2" class="card-input-field">
+          <input type="text" id="flopCard3" placeholder="e.g., 5c" maxlength="2" class="card-input-field">
+        </div>
+        <button class="btn btn-secondary" onclick="calculateFlop()">Calculate Flop Probability</button>
+      </div>
+
+      <!-- Turn -->
+      <div class="section street" id="turnSection" style="display: none;">
+        <h2>Turn (4th Community Card)</h2>
+        <div class="card-input">
+          <input type="text" id="turnCard" placeholder="e.g., 7s" maxlength="2" class="card-input-field">
+        </div>
+        <button class="btn btn-secondary" onclick="calculateTurn()">Calculate Turn Probability</button>
+      </div>
+
+      <!-- River -->
+      <div class="section street" id="riverSection" style="display: none;">
+        <h2>River (5th Community Card)</h2>
+        <div class="card-input">
+          <input type="text" id="riverCard" placeholder="e.g., Jh" maxlength="2" class="card-input-field">
+        </div>
+        <button class="btn btn-secondary" onclick="calculateRiver()">Calculate Final Probability</button>
+      </div>
+
+      <!-- Reset -->
+      <div class="section" id="resetSection" style="display: none;">
+        <button class="btn btn-reset" onclick="resetCalculator()">Reset Calculator</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
