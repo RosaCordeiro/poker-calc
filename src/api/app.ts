@@ -2,6 +2,7 @@
  * Express app setup and routes
  */
 
+import cors from 'cors';
 import express, { Request, Response, NextFunction } from 'express';
 import { createCard } from '../engine/card';
 import { calculateWinProbability } from '../engine/simulator';
@@ -23,6 +24,7 @@ export function createApp(): express.Application {
   const app = express();
 
   // Middleware
+  app.use(cors());
   app.use(express.json());
 
   // Health check
