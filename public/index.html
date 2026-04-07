@@ -73,30 +73,165 @@
       <!-- Flop -->
       <div class="section street" id="flopSection" style="display: none;">
         <h2>Flop (Community Cards)</h2>
-        <div class="card-input">
-          <input type="text" id="flopCard1" placeholder="e.g., 2d" maxlength="2" class="card-input-field">
-          <input type="text" id="flopCard2" placeholder="e.g., 3h" maxlength="2" class="card-input-field">
-          <input type="text" id="flopCard3" placeholder="e.g., 5c" maxlength="2" class="card-input-field">
+        <div class="card-selector-group">
+          <div class="card-selector">
+            <label>Card 1</label>
+            <div class="card-select-row">
+              <select id="flopCard1Rank" class="card-select">
+                <option value="">Rank</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="T">T (10)</option>
+                <option value="J">J</option>
+                <option value="Q">Q</option>
+                <option value="K">K</option>
+                <option value="A">A</option>
+              </select>
+              <select id="flopCard1Suit" class="card-select">
+                <option value="">Suit</option>
+                <option value="s">♠ Spades</option>
+                <option value="h">♥ Hearts</option>
+                <option value="d">♦ Diamonds</option>
+                <option value="c">♣ Clubs</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-selector">
+            <label>Card 2</label>
+            <div class="card-select-row">
+              <select id="flopCard2Rank" class="card-select">
+                <option value="">Rank</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="T">T (10)</option>
+                <option value="J">J</option>
+                <option value="Q">Q</option>
+                <option value="K">K</option>
+                <option value="A">A</option>
+              </select>
+              <select id="flopCard2Suit" class="card-select">
+                <option value="">Suit</option>
+                <option value="s">♠ Spades</option>
+                <option value="h">♥ Hearts</option>
+                <option value="d">♦ Diamonds</option>
+                <option value="c">♣ Clubs</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-selector">
+            <label>Card 3</label>
+            <div class="card-select-row">
+              <select id="flopCard3Rank" class="card-select">
+                <option value="">Rank</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="T">T (10)</option>
+                <option value="J">J</option>
+                <option value="Q">Q</option>
+                <option value="K">K</option>
+                <option value="A">A</option>
+              </select>
+              <select id="flopCard3Suit" class="card-select">
+                <option value="">Suit</option>
+                <option value="s">♠ Spades</option>
+                <option value="h">♥ Hearts</option>
+                <option value="d">♦ Diamonds</option>
+                <option value="c">♣ Clubs</option>
+              </select>
+            </div>
+          </div>
         </div>
-        <button class="btn btn-secondary" onclick="calculateFlop()">Calculate Flop Probability</button>
+        <button class="btn btn-secondary" id="calculateFlopBtn" onclick="calculateFlop()">Calculate Flop Probability</button>
       </div>
 
       <!-- Turn -->
       <div class="section street" id="turnSection" style="display: none;">
         <h2>Turn (4th Community Card)</h2>
-        <div class="card-input">
-          <input type="text" id="turnCard" placeholder="e.g., 7s" maxlength="2" class="card-input-field">
+        <div class="card-selector-group">
+          <div class="card-selector">
+            <label>Card</label>
+            <div class="card-select-row">
+              <select id="turnCardRank" class="card-select">
+                <option value="">Rank</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="T">T (10)</option>
+                <option value="J">J</option>
+                <option value="Q">Q</option>
+                <option value="K">K</option>
+                <option value="A">A</option>
+              </select>
+              <select id="turnCardSuit" class="card-select">
+                <option value="">Suit</option>
+                <option value="s">♠ Spades</option>
+                <option value="h">♥ Hearts</option>
+                <option value="d">♦ Diamonds</option>
+                <option value="c">♣ Clubs</option>
+              </select>
+            </div>
+          </div>
         </div>
-        <button class="btn btn-secondary" onclick="calculateTurn()">Calculate Turn Probability</button>
+        <button class="btn btn-secondary" id="calculateTurnBtn" onclick="calculateTurn()">Calculate Turn Probability</button>
       </div>
 
       <!-- River -->
       <div class="section street" id="riverSection" style="display: none;">
         <h2>River (5th Community Card)</h2>
-        <div class="card-input">
-          <input type="text" id="riverCard" placeholder="e.g., Jh" maxlength="2" class="card-input-field">
+        <div class="card-selector-group">
+          <div class="card-selector">
+            <label>Card</label>
+            <div class="card-select-row">
+              <select id="riverCardRank" class="card-select">
+                <option value="">Rank</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="T">T (10)</option>
+                <option value="J">J</option>
+                <option value="Q">Q</option>
+                <option value="K">K</option>
+                <option value="A">A</option>
+              </select>
+              <select id="riverCardSuit" class="card-select">
+                <option value="">Suit</option>
+                <option value="s">♠ Spades</option>
+                <option value="h">♥ Hearts</option>
+                <option value="d">♦ Diamonds</option>
+                <option value="c">♣ Clubs</option>
+              </select>
+            </div>
+          </div>
         </div>
-        <button class="btn btn-secondary" onclick="calculateRiver()">Calculate Final Probability</button>
+        <button class="btn btn-secondary" id="calculateRiverBtn" onclick="calculateRiver()">Calculate Final Probability</button>
       </div>
 
       <!-- Reset -->

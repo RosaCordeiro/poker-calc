@@ -98,6 +98,72 @@ h1 {
 }
 
 .card-input-field {
+  flex: 1;
+  min-width: 60px;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 1em;
+  text-align: center;
+  font-weight: bold;
+  transition: border-color 0.3s;
+  text-transform: uppercase;
+}
+
+.card-input-field:focus {
+  outline: none;
+  border-color: #2a5298;
+  box-shadow: 0 0 5px rgba(42, 82, 152, 0.3);
+}
+
+/* Card Selectors */
+.card-selector-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.card-selector {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 6px;
+  border: 2px solid #dee2e6;
+}
+
+.card-selector label {
+  display: block;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 10px;
+  font-size: 0.95em;
+}
+
+.card-select-row {
+  display: flex;
+  gap: 8px;
+}
+
+.card-select {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95em;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.card-select:focus {
+  outline: none;
+  border-color: #2a5298;
+  box-shadow: 0 0 5px rgba(42, 82, 152, 0.3);
+}
+
+.card-select:hover {
+  border-color: #999;
+}
   padding: 12px;
   border: 2px solid #ddd;
   border-radius: 6px;

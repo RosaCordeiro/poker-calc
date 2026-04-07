@@ -43,57 +43,76 @@ async function calculatePreFlop() {
 }
 
 async function calculateFlop() {
-  const flopCard1 = document.getElementById('flopCard1').value/*.toUpperCase()*/;
-  const flopCard2 = document.getElementById('flopCard2').value/*.toUpperCase()*/;
-  const flopCard3 = document.getElementById('flopCard3').value/*.toUpperCase()*/;
+  const flopCard1Rank = document.getElementById('flopCard1Rank').value.toUpperCase();
+  const flopCard1Suit = document.getElementById('flopCard1Suit').value.toLowerCase();
+  const flopCard2Rank = document.getElementById('flopCard2Rank').value.toUpperCase();
+  const flopCard2Suit = document.getElementById('flopCard2Suit').value.toLowerCase();
+  const flopCard3Rank = document.getElementById('flopCard3Rank').value.toUpperCase();
+  const flopCard3Suit = document.getElementById('flopCard3Suit').value.toLowerCase();
   const numPlayers = parseInt(document.getElementById('players').value);
   const numRounds = parseInt(document.getElementById('simulationRounds').value);
 
-  if (!flopCard1 || !flopCard2 || !flopCard3) {
-    alert('Please enter all three flop cards');
+  if (!flopCard1Rank || !flopCard1Suit || !flopCard2Rank || !flopCard2Suit || !flopCard3Rank || !flopCard3Suit) {
+    alert('Please select all three flop cards');
     return;
   }
 
+  const flopCard1 = flopCard1Rank + flopCard1Suit;
+  const flopCard2 = flopCard2Rank + flopCard2Suit;
+  const flopCard3 = flopCard3Rank + flopCard3Suit;
+
   currentCommunityCards = [flopCard1, flopCard2, flopCard3];
-  await calculateProbability(currentHoleCards, currentCommunityCards, numPlayers, numRounds, 'Flop');
+  
+  const calculateBtn = document.getElementById('calculateFlopBtn');
+  await calculateProbability(currentHoleCards, currentCommunityCards, numPlayers, numRounds, 'Flop', calculateBtn);
 }
 
 async function calculateTurn() {
-  const turnCard = document.getElementById('turnCard').value/*.toUpperCase()*/;
+  const turnCardRank = document.getElementById('turnCardRank').value.toUpperCase();
+  const turnCardSuit = document.getElementById('turnCardSuit').value.toLowerCase();
   const numPlayers = parseInt(document.getElementById('players').value);
   const numRounds = parseInt(document.getElementById('simulationRounds').value);
 
-  if (!turnCard) {
-    alert('Please enter the turn card');
+  if (!turnCardRank || !turnCardSuit) {
+    alert('Please select the turn card');
     return;
   }
 
-  currentCommunityCards.push(turnCard);
-  await calculateProbability(currentHoleCards, currentCommunityCards, numPlayers, numRounds, 'Turn');
+  currentCommunityCards.push(turnCardRank + turnCardSuit);
+
+  const calculateBtn = document.getElementById('calculateTurnBtn');
+  await calculateProbability(currentHoleCards, currentCommunityCards, numPlayers, numRounds, 'Turn', calculateBtn);
 }
 
 async function calculateRiver() {
-  const riverCard = document.getElementById('riverCard').value/*.toUpperCase()*/;
+  const riverCardRank = document.getElementById('riverCardRank').value.toUpperCase();
+  const riverCardSuit = document.getElementById('riverCardSuit').value.toLowerCase();
   const numPlayers = parseInt(document.getElementById('players').value);
   const numRounds = parseInt(document.getElementById('simulationRounds').value);
 
-  if (!riverCard) {
-    alert('Please enter the river card');
+  if (!riverCardRank || !riverCardSuit) {
+    alert('Please select the river card');
     return;
   }
 
-  currentCommunityCards.push(riverCard);
-  await calculateProbability(currentHoleCards, currentCommunityCards, numPlayers, numRounds, 'River');
+  currentCommunityCards.push(riverCardRank + riverCardSuit);
+
+  const calculateBtn = document.getElementById('calculateRiverBtn');
+  await calculateProbability(currentHoleCards, currentCommunityCards, numPlayers, numRounds, 'River', calculateBtn);
 }
 
-async function calculateProbability(holeCards, communityCards, numPlayers, numRounds, stage) {
-  const calculateBtn = document.getElementById('calculateBtn');
+async function calculateProbability(holeCards, communityCards, numPlayers, numRounds, stage, button = null) {
+  const calculateBtn = button || document.getElementById('calculateBtn');
   const resultsSection = document.getElementById('resultsSection');
 
   try {
     // Show loading state
     if (calculateBtn) calculateBtn.disabled = true;
-    if (calculateBtn) calculateBtn.textContent = 'Calculating...';
+    if (calculateBtn) {
+      const originalText = calculateBtn.textContent;
+      calculateBtn.dataset.originalText = originalText;
+      calculateBtn.textContent = 'Calculating...';
+    }
 
     // Call API
     const response = await fetch(`${API_BASE_URL}/api/calculate-probability`, {
@@ -126,8 +145,14 @@ async function calculateProbability(holeCards, communityCards, numPlayers, numRo
     console.error('Error:', error);
     alert(`Error: ${error.message}`);
   } finally {
-    if (calculateBtn) calculateBtn.disabled = false;
-    if (calculateBtn) calculateBtn.textContent = 'Calculate Pre-Flop Probability';
+    if (calculateBtn) {
+      calculateBtn.disabled = false;
+      if (calculateBtn.dataset.originalText) {
+        calculateBtn.textContent = calculateBtn.dataset.originalText;
+      } else {
+        calculateBtn.textContent = 'Calculate Pre-Flop Probability';
+      }
+    }
   }
 }
 
@@ -241,11 +266,22 @@ function showNextStreet(communityCardCount) {
 function resetCalculator() {
   document.getElementById('card1').value = '';
   document.getElementById('card2').value = '';
-  document.getElementById('flopCard1').value = '';
-  document.getElementById('flopCard2').value = '';
-  document.getElementById('flopCard3').value = '';
-  document.getElementById('turnCard').value = '';
-  document.getElementById('riverCard').value = '';
+  
+  // Reset flop dropdowns
+  document.getElementById('flopCard1Rank').value = '';
+  document.getElementById('flopCard1Suit').value = '';
+  document.getElementById('flopCard2Rank').value = '';
+  document.getElementById('flopCard2Suit').value = '';
+  document.getElementById('flopCard3Rank').value = '';
+  document.getElementById('flopCard3Suit').value = '';
+  
+  // Reset turn dropdowns
+  document.getElementById('turnCardRank').value = '';
+  document.getElementById('turnCardSuit').value = '';
+  
+  // Reset river dropdowns
+  document.getElementById('riverCardRank').value = '';
+  document.getElementById('riverCardSuit').value = '';
 
   currentHoleCards = [];
   currentCommunityCards = [];
