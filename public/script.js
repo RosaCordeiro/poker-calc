@@ -248,18 +248,29 @@ function showNextStreet(communityCardCount) {
     if (flopSection) flopSection.style.display = 'block';
     if (turnSection) turnSection.style.display = 'none';
     if (riverSection) riverSection.style.display = 'none';
+    // Clear flop dropdowns
+    document.getElementById('flopCard1Rank').value = '';
+    document.getElementById('flopCard1Suit').value = '';
+    document.getElementById('flopCard2Rank').value = '';
+    document.getElementById('flopCard2Suit').value = '';
+    document.getElementById('flopCard3Rank').value = '';
+    document.getElementById('flopCard3Suit').value = '';
   } else if (communityCardCount === 3) {
     // Flop - show turn
     if (flopSection) flopSection.style.display = 'none';
     if (turnSection) turnSection.style.display = 'block';
     if (riverSection) riverSection.style.display = 'none';
-    document.getElementById('turnCard').value = '';
+    // Clear turn dropdowns
+    document.getElementById('turnCardRank').value = '';
+    document.getElementById('turnCardSuit').value = '';
   } else if (communityCardCount === 4) {
     // Turn - show river
     if (flopSection) flopSection.style.display = 'none';
     if (turnSection) turnSection.style.display = 'none';
     if (riverSection) riverSection.style.display = 'block';
-    document.getElementById('riverCard').value = '';
+    // Clear river dropdowns
+    document.getElementById('riverCardRank').value = '';
+    document.getElementById('riverCardSuit').value = '';
   }
 }
 
@@ -267,7 +278,7 @@ function resetCalculator() {
   document.getElementById('card1').value = '';
   document.getElementById('card2').value = '';
   
-  // Reset flop dropdowns
+  // Clear flop dropdowns
   document.getElementById('flopCard1Rank').value = '';
   document.getElementById('flopCard1Suit').value = '';
   document.getElementById('flopCard2Rank').value = '';
@@ -275,11 +286,11 @@ function resetCalculator() {
   document.getElementById('flopCard3Rank').value = '';
   document.getElementById('flopCard3Suit').value = '';
   
-  // Reset turn dropdowns
+  // Clear turn dropdowns
   document.getElementById('turnCardRank').value = '';
   document.getElementById('turnCardSuit').value = '';
   
-  // Reset river dropdowns
+  // Clear river dropdowns
   document.getElementById('riverCardRank').value = '';
   document.getElementById('riverCardSuit').value = '';
 
